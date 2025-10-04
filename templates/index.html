@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GPU Monitor</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial; margin: 18px; background:#f7f8fa; color:#111; }
+    header { display:flex; align-items:center; gap:16px; margin-bottom:12px; }
+    h1 { margin:0; font-size:1.25rem; }
+    .grid { display:grid; grid-template-columns: 1fr 360px; gap:18px; align-items:start; }
+    .card { background:white; border-radius:12px; padding:12px; box-shadow: 0 6px 12px rgba(20,20,30,0.06); }
+    .gpu-list { display:flex; flex-direction:column; gap:10px; }
+    table { width:100%; border-collapse:collapse; font-size:0.9rem; }
+    td, th { padding:6px 8px; border-bottom:1px solid #eee; text-align:left; }
+    .small { font-size:0.85rem; color:#666; }
+    .chart-container { height:200px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>GPU Monitor</h1>
+    <div class="small" id="last-update">—</div>
+  </header>
+
+  <div class="grid">
+    <div>
+      <div class="card">
+        <h3>GPUs</h3>
+        <div id="gpus" class="gpu-list">
+          <!-- GPU cards injected here -->
+        </div>
+      </div>
+
+      <div style="height:12px"></div>
+
+      <div class="card">
+        <h3>System</h3>
+        <table>
+          <tbody>
+            <tr><th>CPU %</th><td id="sys-cpu">-</td></tr>
+            <tr><th>Memory</th><td id="sys-mem">-</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <h3>GPU Utilization (Live)</h3>
+        <div class="chart-container">
+          <canvas id="chartUtil"></canvas>
+        </div>
+      </div>
+      <div style="height:12px"></div>
+      <div class="card">
+        <h3>Memory Usage (Live)</h3>
+        <div class="chart-container">
+          <canvas id="chartMem"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/main.js"></script>
+</body>
+</html>
